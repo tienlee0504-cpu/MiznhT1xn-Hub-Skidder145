@@ -396,9 +396,14 @@ PageUtility.BuildHome = function(Window: { [string]: any })
     -- Sua cac dong trong bang UpdateItems ben duoi.
     -- ============================================================
     local UpdateItems = {
-        "+ Them tinh nang moi",
-        "+ Sua loi hien thi",
-        "+ Cai thien hieu suat",
+        "+ SKIBIDTOILET",
+        "+ CHUNG NAO TAO RANH THI UPDATE TIEP",
+        "+ SKID THI DUNG MONG CHO",
+        "+ SKID THI DUNG MONG CHO",
+        "+ SKID THI DUNG MONG CHO",
+        "+ SKID THI DUNG MONG CHO",
+        "+ SKID THI DUNG MONG CHO",
+                
     }
 
     local UpdatePanel = InstanceUtility.Create("Frame", {
