@@ -390,6 +390,40 @@ PageUtility.BuildHome = function(Window: { [string]: any })
     }, Page)
 
     InstanceUtility.Text(Page, '<font color="#EB2828">BEST</font>  ROBLOX SCRIPT IN  <font color="#EB2828">2026</font>', 15, Fonts.Bold, Color3.fromRGB(205, 205, 210), UDim2.fromOffset(110, 230))
+
+    -- ============================================================
+    -- UPDATE PANEL: chinh sua danh sach cong (+) o day
+    -- Sua cac dong trong bang UpdateItems ben duoi.
+    -- ============================================================
+    local UpdateItems = {
+        "+ Them tinh nang moi",
+        "+ Sua loi hien thi",
+        "+ Cai thien hieu suat",
+    }
+
+    local UpdatePanel = InstanceUtility.Create("Frame", {
+        Position = UDim2.fromOffset(46, 248),
+        Size = UDim2.fromOffset(420, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        BackgroundColor3 = Color3.fromRGB(0, 0, 0),
+        BackgroundTransparency = 0.45,
+    }, Page)
+
+    InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 14) }, UpdatePanel)
+    InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16), PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12) }, UpdatePanel)
+    InstanceUtility.Create("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, UpdatePanel)
+
+    local UpdateTitle = InstanceUtility.Text(UpdatePanel, "Update", 18, Fonts.Heavy, NightZSettings.White, UDim2.new())
+    UpdateTitle.LayoutOrder = 0
+
+    for index, item in ipairs(UpdateItems) do
+        local Line = InstanceUtility.Text(UpdatePanel, item, 13, Fonts.Medium, Color3.fromRGB(205, 205, 210), UDim2.new())
+        Line.LayoutOrder = index
+        Line.AutomaticSize = Enum.AutomaticSize.Y
+        Line.Size = UDim2.new(1, 0, 0, 0)
+        Line.TextWrapped = true
+    end
+
     InstanceUtility.Text(Page, "Q U I C K   T A B S", 11, Fonts.Bold, NightZSettings.Muted, UDim2.fromOffset(44, 494))
 
     Window.Quick = InstanceUtility.Create("ScrollingFrame", {
