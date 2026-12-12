@@ -368,10 +368,14 @@ PageUtility.BuildHome = function(Window: { [string]: any })
     InstanceUtility.Text(Page, "W E L C O M E   T O", 13, Fonts.Bold, NightZSettings.Muted, UDim2.fromOffset(46, 114))
 
     local Row = InstanceUtility.Create("Frame", {
-        BackgroundTransparency = 1,
+        BackgroundColor3 = Color3.fromRGB(0, 0, 0),
+        BackgroundTransparency = 0.55,
         Position = UDim2.fromOffset(40, 132),
         AutomaticSize = Enum.AutomaticSize.XY,
     }, Page)
+
+    InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 14) }, Row)
+    InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14), PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, Row)
 
     InstanceUtility.Create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 16), SortOrder = Enum.SortOrder.LayoutOrder }, Row)
     InstanceUtility.Text(Row, "NIGHT", 68, Fonts.Heavy, NightZSettings.White, UDim2.new()).LayoutOrder = 1
@@ -2049,7 +2053,16 @@ WindowUtility.BuildTop = function(Window: { [string]: any }, Config: { [string]:
     InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 10) }, TitleBackdrop)
     InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, TitleBackdrop)
     InstanceUtility.Text(TitleBackdrop, Config.Title or "MiznhT1xn Hub", 25, Fonts.Heavy, NightZSettings.White, UDim2.new())
-    InstanceUtility.Text(Top, Config.SubTitle or "Z  S E R I E S", 12, Fonts.Bold, NightZSettings.Accent, UDim2.fromOffset(106, 64))
+    local SubTitleBackdrop = InstanceUtility.Create("Frame", {
+        Position = UDim2.fromOffset(102, 60),
+        AutomaticSize = Enum.AutomaticSize.XY,
+        BackgroundColor3 = Color3.fromRGB(0, 0, 0),
+        BackgroundTransparency = 0.55,
+    }, Top)
+
+    InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 8) }, SubTitleBackdrop)
+    InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 4) }, SubTitleBackdrop)
+    InstanceUtility.Text(SubTitleBackdrop, Config.SubTitle or "Z  S E R I E S", 12, Fonts.Bold, NightZSettings.Accent, UDim2.new())
 
     local Nav = InstanceUtility.Create("Frame", {
         BackgroundColor3 = Color3.new(1, 1, 1),
