@@ -2039,7 +2039,16 @@ WindowUtility.BuildTop = function(Window: { [string]: any }, Config: { [string]:
         Image = NightZSettings.Logo,
     }, Top)
 
-    InstanceUtility.Text(Top, Config.Title or "MiznhT1xn Hub", 25, Fonts.Heavy, NightZSettings.White, UDim2.fromOffset(104, 32))
+    local TitleBackdrop = InstanceUtility.Create("Frame", {
+        Position = UDim2.fromOffset(100, 26),
+        AutomaticSize = Enum.AutomaticSize.XY,
+        BackgroundColor3 = Color3.fromRGB(0, 0, 0),
+        BackgroundTransparency = 0.55,
+    }, Top)
+
+    InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 10) }, TitleBackdrop)
+    InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, TitleBackdrop)
+    InstanceUtility.Text(TitleBackdrop, Config.Title or "MiznhT1xn Hub", 25, Fonts.Heavy, NightZSettings.White, UDim2.new())
     InstanceUtility.Text(Top, Config.SubTitle or "Z  S E R I E S", 12, Fonts.Bold, NightZSettings.Accent, UDim2.fromOffset(106, 64))
 
     local Nav = InstanceUtility.Create("Frame", {
